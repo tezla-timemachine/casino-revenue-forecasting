@@ -2,6 +2,15 @@
 
 Two months ahead, tested on March 2023 to September 2026 (43 months). Source tables: `data/model/model_comparison.md` (statistical models) and `data/model/tree_models_backtest.csv` (tree models).
 
+**Final decision (as of 23 November 2026):**
+
+| Market | In production | Challengers | Decided in |
+|---|---|---|---|
+| **LV Strip** | Same month last year (V1) | Seasonal ARIMA + calendar + game mix; bottom-up, baccarat luck out | D28, D41, D51 |
+| **Reno** | **Seasonal ARIMA + game mix (V2), from the November 2026 forecast** | Same month last year (the old V1) | D32 to D36 |
+
+Sections 3 and 4 are the first comparison, on which both markets started on "same month last year" (D28). Section 5 explains why Reno later moved to V2. The business story is in `docs/week4-product-story.md`.
+
 ## 1. The question
 
 The business wants to know what revenue to expect next month, and whether a forecasting model is worth using over a simple rule. The Board publishes each month's figures about four weeks after the month ends, so each forecast uses only figures available two months before the month it predicts.
@@ -51,14 +60,38 @@ Forecast slots, baccarat and other tables separately. For baccarat, use last yea
 - **Reno: no gain.** Tables are only a fifth of Reno's win.
 - **Now the Strip's second Challenger (D51),** alongside Seasonal ARIMA + both. Recorded in MLflow.
 
-## 5. Recommendation
+## 4c. Business factors, not just accuracy
 
-For now, use **"same month last year" as the production forecast** for both markets. It is the most accurate of the models tested, the simplest to explain, and the cheapest to run.
+| Factor | Same month last year | Seasonal ARIMA + inputs | Random Forest / XGBoost |
+|---|---|---|---|
+| Complexity | None: one lookup | Statistical model, retrained each month | Hundreds of trees, 12 inputs |
+| Maintenance | None | Monthly retrain, plus calendar and game-mix data from the 48-page report | Monthly retrain, plus 12 inputs from both reports |
+| Prediction speed | Instant | Under 1 second | Under 0.2 seconds |
+| Explaining it | "Same as this month last year" | Needs statistics to explain | Hard to explain why it gave a number |
+| Business usefulness | Accurate, and easy to trust and check | Follows a market that is changing (Reno 2026) | No better than the baseline |
 
-Replace it only when a challenger model beats it on the same test over a longer period. Suggested rule, for the Delivery Lead to approve: a challenger must have a lower average error on both markets over the most recent 12 months, and on the full test.
+The simplest model wins unless a more complex one earns its place on the promotion rule. That is why the Strip stays on "same month last year" and Reno, which changed, moved to Seasonal ARIMA + game mix.
 
-## 6. Limits and what is not yet done
+## 5. Recommendation, and what happened next
 
-- The test covers 43 months, and the Strip and Reno differences between models are small. A longer test would give firmer answers.
-- The last 12 months of figures are the Board's latest and can still be revised, so the most recent results may move slightly.
-- Not yet done (from the brief): experiment tracking in MLflow, the model registry, champion and challenger tracking, drift monitoring, the retraining policy, the monitoring dashboard and the final GitHub repository.
+**First recommendation (D28, 12 Nov 2026):** start both markets on "same month last year". It was the most accurate overall, the simplest to explain and the cheapest to run. A Challenger replaces it only under an agreed rule (D32): at 3 monthly checks in a row, at least 0.5 points better on the last 12 months, no more than 0.25 points worse on the whole test, and no worse on big misses (RMSE) or lean (bias).
+
+**Reno moved to V2.** Reno's win rose through 2026, and "same month last year" kept forecasting too low. Over the last 12 months (October 2025 to September 2026):
+
+| Reno | Same month last year (V1) | Seasonal ARIMA + game mix (V2) |
+|---|---|---|
+| MAPE, last 12 months | 6.76% | **5.59%** |
+| MAPE, whole test | 7.24% | 7.21% |
+| Average lean too low | $4.2m a month | **$2.4m a month** |
+| Total under-forecast in the year | $54.5m | **$38.7m** |
+
+V2 passed the rule at every check from June to September 2026. The Product Owner approved the switch (D36), effective from the November 2026 forecast. Evidence: `docs/week4-reno-switch-evidence-pack.md`.
+
+**The Strip stays on V1.** Its Challengers are close on recent months (Seasonal ARIMA + both: 4.74% against 5.39%) but worse over the whole test (6.14% against 5.75%), so the rule doesn't recommend a switch. The bottom-up Challenger leans too low (section 4b).
+
+## 6. Limits
+
+- The test covers 43 months, and the differences between models are small. Reno's switch rests on the recent 12 months, because the market changed; over the whole test V1 and V2 are tied.
+- The last 12 months of figures are the Board's latest and can still be revised, so recent results may move slightly.
+- **Everything here is a backtest.** The first live test on unseen data is the October 2026 release (D56).
+- **Scope:** Version 1 forecasts the LV Strip and Reno only. Downtown Las Vegas and Laughlin are future work (D55).

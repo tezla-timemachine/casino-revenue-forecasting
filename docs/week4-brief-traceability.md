@@ -12,7 +12,7 @@ Status key: **Done** · **Partly** · **Not started**
 
 | Brief section | Status | In one line |
 |---|---|---|
-| Scenario, dataset, markets | Mostly done | Board data for four markets. Models built for the Strip and Reno only |
+| Scenario, dataset, markets | Done | Version 1: the LV Strip and Reno. Downtown and Laughlin are future work (D55) |
 | Business questions | Done | All seven answered and monitored monthly, each forecast with an 80% range (D53) |
 | Step 1: Prepare the data | Mostly done | 234 reports, four clean tables, 14 features. Gaps: source and derived not split in one table, no single preparation document |
 | Step 3: Baseline | Done | "Same month last year" and "last published". Gap: moving-average baseline |
@@ -72,14 +72,14 @@ These are referred to throughout.
 ### What is forecast
 
 - **The number:** the gaming win for one market for one month, in dollars. For example, the LV Strip in September 2026 was $693,467,182.
-- **The markets:** the LV Strip and Reno (models built), plus Downtown and Laughlin (to be built, D29).
+- **The markets:** Version 1 forecasts the LV Strip and Reno. Downtown and Laughlin are future work: their data is collected and analysed, but they have no models (D55).
 - **How far ahead:** two months. The Board publishes each month about four weeks after it ends. In late October we have September's figure, so the forecast is for November (D19).
 
 ### The models tested
 
 | Model | How it forecasts a month |
 |---|---|
-| **Same month last year** (the baseline, now the production model) | Uses the same month a year earlier. A forecast for November 2026 is November 2025's figure: $784.3m for the Strip, $55.6m for Reno |
+| **Same month last year** (the baseline; production model for the Strip, and Reno's until November 2026) | Uses the same month a year earlier. A forecast for November 2026 is November 2025's figure: $784.3m for the Strip, $55.6m for Reno |
 | **Last published** (second baseline) | Uses the newest figure available, two months back |
 | **ARIMA** | A statistical model that learns from the market's own recent months |
 | **Seasonal ARIMA** | ARIMA plus a yearly pattern that repeats every 12 months |
@@ -111,29 +111,26 @@ These are referred to throughout.
 - **Evidence:** `scripts/fetch_arr.py`, `scripts/fetch_board_reports.py`, `docs/week4-report-index.md`
 
 **0.2 "Management … want to understand what revenue can be expected in the coming month, which forecasting model should be trusted, whether the model is still performing well, and when it should be retrained."**
-- **Status:** Partly
+- **Status:** Done
 - **Specifics:**
-  - The coming month: the approved forecast is "same month last year", two months ahead.
-  - Which model to trust: tested (0.9 below).
-  - Still performing well: not started.
-  - When to retrain: not started.
-- **Still to do:** Steps 11 (monitoring), 13 (drift), 14 (retraining)
+  - The coming month: a forecast two months ahead with an 80% range (D53). November 2026: Strip $784.3m, Reno $64.4m.
+  - Which model to trust: "same month last year" for the Strip, Seasonal ARIMA + game mix (V2) for Reno, chosen by tests and the promotion rule (D28, D36).
+  - Still performing well: monthly monitoring gives each market a status, Healthy, Investigate or Data issue (D37, D38, D45).
+  - When to retrain: monthly routine retraining, plus a yearly review and a review on alerts (D39).
 
 **0.3 "The purpose of this project is to build a complete machine learning lifecycle around casino revenue forecasting."**
-- **Status:** Partly
-- **Specifics:**
-  - Done: getting the data, cleaning it, creating features, building nine models and baselines, and testing them over 43 months.
-  - Not started: MLflow tracking, the model registry, monitoring, drift, retraining, and the dashboard.
+- **Status:** Done
+- **Specifics:** getting the data, cleaning it, creating features, nine models and baselines tested over 43 months, MLflow tracking and registry, Champion and Challenger, monitoring, drift, retraining and the dashboard. Still to come: the first live run on a new month (D56).
 
 **0.4 "The project should cover model comparison, experiment tracking, model registration, monitoring, drift detection, and retraining decisions."**
-- **Status:** Partly
+- **Status:** Done
 - **Specifics:**
   - Model comparison: done (`docs/week4-model-comparison.md`).
-  - Experiment tracking: not started (Step 7).
-  - Model registration: not started (Step 9).
-  - Monitoring: not started (Step 11).
-  - Drift detection: not started (Step 13).
-  - Retraining decisions: not started (Step 14).
+  - Experiment tracking: done, 20 MLflow runs (Step 7, D46).
+  - Model registration: done, a registered model per market with production and challenger versions (Step 9).
+  - Monitoring: done, monthly (Step 11, D45).
+  - Drift detection: done, fast, slow and capacity alerts (Step 13, D37).
+  - Retraining decisions: done (Step 14, D39).
 
 ---
 
@@ -155,17 +152,17 @@ These are referred to throughout.
 - **Evidence:** `data/raw/manifest.csv`, `data/raw/manifest_2015-01_2019-12.csv`
 
 **0.7 "Select a few casino markets for the project, such as Las Vegas Strip, Downtown Las Vegas, Reno, or Laughlin."**
-- **Status:** Partly
+- **Status:** Done
 - **Specifics:**
 
   | Market | Share of state win (2025) | Monthly win, Jan 2025 to Sep 2026 | Month-to-month swing | Models |
   |---|---|---|---|---|
   | LV Strip | 55.8% | $647m to $840m | 12% | Built |
   | Reno | 5.0% | $56m to $82m | 12% | Built |
-  | Downtown | 6.0% | $62m to $103m | 18% | Not yet |
-  | Laughlin | 3.1% | $34m to $50m | 16% | Not yet |
-- **Why these:** the Strip and Reno came first, because they're the largest and steadiest (D14). Downtown and Laughlin were added to show how forecasts behave in noisier markets (D29).
-- **Still to do:** features and models for Downtown and Laughlin
+  | Downtown | 6.0% | $62m to $103m | 18% | Future work |
+  | Laughlin | 3.1% | $34m to $50m | 16% | Future work |
+- **Why these:** Version 1 is the Strip and Reno, the largest and steadiest markets, about 61% of state win (D14, D55). Downtown and Laughlin swing 16–18% a month, so they need wider ranges and their own test.
+- **Future work (not Version 1):** features and models for Downtown and Laughlin. D29, which had added them, is superseded by D55.
 
 ---
 
@@ -293,7 +290,6 @@ These are referred to throughout.
 - **Status:** Partly
 - **Specifics:** 14 inputs for the LV Strip and Reno, March 2023 to September 2026 (86 rows). Each one uses only figures published two months or more before the month forecast (D18, D19).
 - **Still to do:**
-  - The same inputs for Downtown and Laughlin (D29).
   - New inputs from the venue, table, machine and hold data (D30), not yet tested.
 
 **1.6 "These may include historical lag values, previous period values, moving averages, percentage changes, seasonal indicators, or other useful time series features."**
@@ -539,20 +535,20 @@ These are referred to throughout.
 
 **6.7 "The student should explain which model should be selected and why."**
 - **Status:** Done
-- **Specifics:** "same month last year" is selected (D28). It has the lowest average miss on the Strip in % and in $, ties on Reno, has nothing to train or maintain, and anyone can check it.
+- **Specifics:** "same month last year" was selected for both markets at the start (D28). It has the lowest average miss on the Strip in % and in $, ties on Reno, has nothing to train or maintain, and anyone can check it.
+- **Then Reno moved to V2.** Reno grew through 2026 and "same month last year" kept forecasting too low ($54.5m in total over the last 12 months). Seasonal ARIMA + game mix cut that to $38.7m, passed the promotion rule at every check from June to September 2026, and the Product Owner approved it (D32 to D36). The Strip stays on "same month last year". The full story: `docs/week4-product-story.md`.
 - **Evidence:** `docs/week4-model-comparison.md`
 
 **6.8 "The decision should not be based only on one metric."**
-- **Status:** Partly
+- **Status:** Done
 - **What the three measures show:**
   - **Strip:** the baseline is best on MAE and MAPE. On RMSE, Seasonal ARIMA + calendar ($58.2m) and + both ($58.4m) are slightly better than the baseline ($58.8m). They have fewer very large misses.
   - **Reno:** Seasonal ARIMA + game mix is slightly better on MAE and RMSE, and equal on MAPE. Random Forest is also slightly better on RMSE ($6.1m against $6.3m), but worse on MAE and MAPE.
   - These differences are small, about 1% of the miss on the Strip.
-- **Correction:** `docs/week4-model-comparison.md` says "no model beats it" for the Strip. That's true for MAE and MAPE, but not for RMSE, and the document needs updating.
-- **Gap:** record which measure matters most (a product decision, Step 16).
+- **How the measures are used (D31):** MAPE is the headline and decides promotion; RMSE is a guard against bigger misses; bias is tracked; MAE gives finance the miss in dollars. The promotion rule (D32) checks all four, and the model comparison reports RMSE alongside the others.
 
 **6.9 "Model complexity, maintenance, prediction speed, and business usefulness should also be considered."**
-- **Status:** Partly (this table is new, for your review)
+- **Status:** Done
 - **Specifics:**
 
   | Factor | Same month last year | Seasonal ARIMA + inputs | Random Forest / XGBoost |
@@ -562,7 +558,7 @@ These are referred to throughout.
   | Prediction speed | Instant | Under 1 second | Under 0.2 seconds |
   | Explaining it | "Same as this month last year" | Needs statistics to explain | Hard to explain why it gave a number |
   | Business usefulness | Accurate, and easy to trust and check | Slightly fewer big misses on the Strip | No better than the baseline, even with the corrected training |
-- **Gap:** this table isn't yet in `docs/week4-model-comparison.md`
+- **Also in** `docs/week4-model-comparison.md`, section 4c.
 
 ---
 
@@ -627,7 +623,7 @@ These are referred to throughout.
 
 **8.1 "After comparing the experiments, select the best model."**
 - **Status:** Done
-- **Specifics:** "same month last year", for the Strip and Reno (D28, approved by you)
+- **Specifics:** "same month last year", for the Strip and Reno (D28, approved by you). Reno later moved to Seasonal ARIMA + game mix (V2) through the promotion rule, from the November 2026 forecast (D36)
 
 **8.2 "The student should document why that model was selected."**
 - **Status:** Done
@@ -642,9 +638,8 @@ These are referred to throughout.
 - **Specifics:** the baseline is both the easiest to explain ("the same as this month last year") and the most accurate on average error. Nothing had to be traded off.
 
 **8.5 "The final decision should consider both technical and business factors."**
-- **Status:** Partly
-- **What exists:** the complexity, maintenance, speed and usefulness table in Step 6.9
-- **To do:** add that table to `docs/week4-model-comparison.md`
+- **Status:** Done
+- **Specifics:** the complexity, maintenance, speed and usefulness table (Step 6.9, and model comparison section 4c), and the business value of each choice in money (`docs/week4-product-story.md`, section 3).
 
 ---
 
@@ -977,7 +972,7 @@ These match the monitoring forecasts exactly, which was the check that the regis
 
 **16.2 "Explain which model should go into production."**
 - **Status:** Done
-- **Specifics:** "same month last year", for both markets (D28). It's the most accurate on average error over 43 months, has nothing to maintain, and can be checked by anyone.
+- **Specifics:** the LV Strip: "same month last year" (D28). It's the most accurate on average error over 43 months, has nothing to maintain, and can be checked by anyone. Reno: Seasonal ARIMA + game mix (V2), from the November 2026 forecast, because Reno grew through 2026 and the simple model kept forecasting too low (D36; `docs/week4-product-story.md`).
 
 **16.3 "Explain which evaluation metric matters most."**
 - **Status:** Done (D31)

@@ -16,7 +16,7 @@
 | 3 | The seasonal pattern changed: the Strip's December peak is stronger, and January–February are weaker | Older seasons mislead. This supports retraining (D39) |
 | 4 | Fewer machines and tables, but each earns far more | Capacity changes are real. That's why there's a capacity alert (D37) |
 | 5 | Strip forecast misses follow baccarat luck (correlation 0.75) | Much of the Strip's error can't be forecast. Set expectations accordingly |
-| 6 | Small markets are noisier (Downtown 18%, Laughlin 16% month-to-month) | Wider ranges for the new markets (D29) |
+| 6 | Small markets are noisier (Downtown 18%, Laughlin 16% month-to-month) | Wider ranges if they are added later; they are future work, not Version 1 (D55) |
 | 7 | Laughlin is shrinking. Downtown is growing fastest | Different stories per market, so a per-market rule is needed (D32) |
 
 ## 1. A higher level after COVID

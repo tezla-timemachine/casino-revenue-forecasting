@@ -2,7 +2,9 @@
 
 Week 4 project: a full machine-learning lifecycle for forecasting monthly casino gaming win in Nevada, using the Nevada Gaming Control Board's official reports. It covers data preparation, model comparison, backtesting, MLflow tracking and registry, Champion/Challenger, monitoring, drift, retraining and a dashboard.
 
-**Start here:** [`docs/week4-brief-traceability.md`](docs/week4-brief-traceability.md) goes through every point of the brief: what was done, how, and where the evidence is.
+**Start here:** [`docs/week4-product-story.md`](docs/week4-product-story.md), one page on what the product is for, why Reno moved to V2, and what it's worth. Then [`docs/week4-brief-traceability.md`](docs/week4-brief-traceability.md) goes through every point of the brief.
+
+**Scope:** Version 1 forecasts the **LV Strip and Reno**. Downtown Las Vegas and Laughlin are future work (D55).
 
 ## Results in brief
 
@@ -12,17 +14,19 @@ Week 4 project: a full machine-learning lifecycle for forecasting monthly casino
 | Average error, 43-month backtest (MAPE) | 5.8% | 7.2% |
 | Status (data to Sep 2026) | Healthy | Healthy |
 | Forecast for Nov 2026 | $784.3m | $64.4m |
+| Smaller miss than no model (using the last published month) | $33m a month (43%) | $2.5m a month (35%) |
 
-Forecasts are two months ahead, because the Board publishes about four weeks after each month ends.
+Forecasts are two months ahead, because the Board publishes about four weeks after each month ends. **Why Reno is on V2:** Reno grew through 2026 and V1 kept forecasting too low, by $54.5m over the last 12 months; V2 cut that to $38.7m and passed the promotion rule, so the Product Owner approved the switch (D36). Details in the product story.
 
 ## Documents
 
 | Document | What it covers |
 |---|---|
+| [Product story](docs/week4-product-story.md) | The problem, the user, the Reno decision, the business value and the scope, on one page |
 | [The brief, with what we did](docs/week4-brief-what-we-did.docx) ([PDF](docs/week4-brief-what-we-did.pdf)) | The original brief, unchanged, with a short 'What we did' box under every point. The easiest way in |
 | [Brief, bullet by bullet](docs/week4-brief-traceability.md) | Every point of the brief, with its status and evidence |
 | [Decision log](docs/week4-decision-log.md) | Every decision (D1 to D54): what, why, who |
-| [Model comparison](docs/week4-model-comparison.md) | Why the production model was chosen |
+| [Model comparison](docs/week4-model-comparison.md) | Every model tested, and the final production choice per market |
 | [Exploratory analysis](docs/week4-exploratory-analysis.md) | Trends, seasons, capacity and hold, 2015 to 2026 |
 | [Report catalogue](docs/week4-report-catalogue.md) and [fields](docs/week4-report-fields.md) | The Board's reports, their layouts and fields |
 | [Revision review](docs/week4-revision-review.md) | How the Board's figure revisions were checked |
@@ -64,7 +68,7 @@ python3 scripts/build_calendar.py                      # 3. features
 
 **Then:** read `data/monitoring/report_<month>.md`. If a market shows **Investigate** or **Data issue**, the analyst explains the cause within the month (D37, D38). A switch recommendation goes to the Product Owner (D34).
 
-Not yet run on a new month: the first real run is when the October 2026 figures are published (due by 30 November 2026).
+Not yet run on a new month: the first real run is when the October 2026 figures are published (due by 30 November 2026). It is the project's production validation, written up in `docs/week4-production-validation.md` (D56).
 
 ## Layout
 
