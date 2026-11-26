@@ -1,6 +1,6 @@
 # What each report contains
 
-Two Nevada Gaming Control Board reports are used. Both are monthly and are described field by field below. The file list for every download is in `docs/week4-report-index.md` and `docs/week4-report-index.csv`.
+Two Nevada Gaming Control Board reports are used. Both are monthly and are described field by field below. The file list for every download is in `docs/report-index.md` and `docs/report-index.csv`.
 
 ---
 
@@ -50,7 +50,7 @@ Percentage fee collections are the tax casinos pay on their win. The page shows 
 - **Format changes over time.** Reports from 2015 to 2019 use the same columns, but the wording and layout are slightly older. All 60 of those reports parse to the same 20 rows, with totals that add up.
 - **January 2025 is a picture.** Its table on page 1 is an image, not text. We read it with OCR and checked it against the following year's report.
 - **Two rows are labelled "Jan 2025".** On the Board's page, one of the links is for the November 2024 report, not December. We read the month from the label, and flag the mismatch.
-- **Revisions.** About half of the figures change in a later report, mostly by small amounts (see `docs/week4-revision-review.md`).
+- **Revisions.** About half of the figures change in a later report, mostly by small amounts (see `docs/revision-review.md`).
 
 ---
 

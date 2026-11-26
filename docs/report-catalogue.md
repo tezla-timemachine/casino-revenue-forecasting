@@ -2,7 +2,7 @@
 
 The project holds 234 Board reports: 117 ARR and 117 Monthly Revenue Reports (GRI), covering January 2015 to September 2026, without 2020 and 2021. Grouped by layout, they come in **six distinct formats**: two ARR and four GRI. Each format is described once below, with one example file you can open.
 
-The grouping comes from `scripts/catalogue_reports.py`. The format of every individual report is in `docs/week4-report-catalogue.csv`.
+The grouping comes from `scripts/catalogue_reports.py`. The format of every individual report is in `docs/report-catalogue.csv`.
 
 ---
 

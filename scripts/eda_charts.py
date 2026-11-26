@@ -1,4 +1,4 @@
-"""Charts for the exploratory analysis (docs/week4-exploratory-analysis.md). Writes PNGs to docs/charts/.
+"""Charts for the exploratory analysis (docs/exploratory-analysis.md). Writes PNGs to docs/charts/.
 
     .venv/bin/python scripts/eda_charts.py
 """

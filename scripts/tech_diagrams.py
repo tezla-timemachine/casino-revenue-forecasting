@@ -53,7 +53,7 @@ def pipeline():
         arrow(ax, (xs[i] + w, 2.95 + h / 2), (xs[i + 1], 2.95 + h / 2))
         arrow(ax, (xs[i] + w, 0.55 + h / 2), (xs[i + 1], 0.55 + h / 2))
     arrow(ax, (xs[4] + w / 2, 2.95), (xs[0] + w / 2, 0.55 + h), colour=BLUE)
-    ax.text(6, 5.0, "Week 4: the whole pipeline, and the tool used at each stage", ha="center", fontsize=13, color=NAVY, weight="bold")
+    ax.text(6, 5.0, "The whole pipeline, and the tool used at each stage", ha="center", fontsize=13, color=NAVY, weight="bold")
     ax.text(6, 4.68, "Tools in orange. Everything runs on this computer; the code and results are on GitHub.", ha="center", fontsize=9, color=GREY)
     fig.savefig(OUT / "5_pipeline_and_tools.png", dpi=170, bbox_inches="tight"); plt.close(fig)
 

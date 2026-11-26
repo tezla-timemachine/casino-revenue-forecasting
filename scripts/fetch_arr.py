@@ -27,7 +27,7 @@ RAW_DIR = ROOT / "data" / "raw"
 MANIFEST = RAW_DIR / "manifest.csv"
 FIRST_REPORT_MONTH = dt.date(2022, 1, 1)  # D4
 PAUSE_SECONDS = 1.5  # wait between downloads so we don't overload the state's website
-USER_AGENT = "Week 4 casino revenue forecasting project (student research)"
+USER_AGENT = "Casino revenue forecasting project (non-commercial research)"
 
 
 @dataclass

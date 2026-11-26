@@ -28,7 +28,7 @@ RAW_DIR = ROOT / "data" / "raw" / "board-monthly"
 MANIFEST = RAW_DIR / "manifest.csv"
 FIRST, LAST = (2022, 1), (2026, 9)  # default range; change with --start / --end
 PAUSE_SECONDS = 1.5
-USER_AGENT = "Week 4 casino revenue forecasting project (student research)"
+USER_AGENT = "Casino revenue forecasting project (non-commercial research)"
 MONTHS = {m: i for i, m in enumerate("jan feb mar apr may jun jul aug sep oct nov dec".split(), 1)}
 
 

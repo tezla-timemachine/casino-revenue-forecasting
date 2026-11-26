@@ -1,6 +1,6 @@
 # Product story: casino revenue forecasting, Version 1
 
-**One page:** what the product is for, who uses it, what it changed, and what it's worth. Figures are from the 43-month backtest (March 2023 to September 2026) and the last 12 of those months (October 2025 to September 2026), two months ahead, as the product runs. Source: `data/model/model_comparison.csv`. Decision numbers refer to `docs/week4-decision-log.md`.
+**One page:** what the product is for, who uses it, what it changed, and what it's worth. Figures are from the 43-month backtest (March 2023 to September 2026) and the last 12 of those months (October 2025 to September 2026), two months ahead, as the product runs. Source: `data/model/model_comparison.csv`. Decision numbers refer to `docs/decision-log.md`.
 
 ---
 

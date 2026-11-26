@@ -9,7 +9,7 @@ Two months ahead, tested on March 2023 to September 2026 (43 months). Source tab
 | **LV Strip** | Same month last year (V1) | Seasonal ARIMA + calendar + game mix; bottom-up, baccarat luck out | D28, D41, D51 |
 | **Reno** | **Seasonal ARIMA + game mix (V2), from the November 2026 forecast** | Same month last year (the old V1) | D32 to D36 |
 
-Sections 3 and 4 are the first comparison, on which both markets started on "same month last year" (D28). Section 5 explains why Reno later moved to V2. The business story is in `docs/week4-product-story.md`.
+Sections 3 and 4 are the first comparison, on which both markets started on "same month last year" (D28). Section 5 explains why Reno later moved to V2. The business story is in `docs/product-story.md`.
 
 ## 1. The question
 
@@ -85,7 +85,7 @@ The simplest model wins unless a more complex one earns its place on the promoti
 | Average lean too low | $4.2m a month | **$2.4m a month** |
 | Total under-forecast in the year | $54.5m | **$38.7m** |
 
-V2 passed the rule at every check from June to September 2026. The Product Owner approved the switch (D36), effective from the November 2026 forecast. Evidence: `docs/week4-reno-switch-evidence-pack.md`.
+V2 passed the rule at every check from June to September 2026. The Product Owner approved the switch (D36), effective from the November 2026 forecast. Evidence: `docs/reno-switch-evidence-pack.md`.
 
 **The Strip stays on V1.** Its Challengers are close on recent months (Seasonal ARIMA + both: 4.74% against 5.39%) but worse over the whole test (6.14% against 5.75%), so the rule doesn't recommend a switch. The bottom-up Challenger leans too low (section 4b).
 

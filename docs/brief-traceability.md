@@ -1,6 +1,6 @@
-# Week 4 brief: what we have done, bullet by bullet
+# The brief: what we have done, bullet by bullet
 
-Each line of the brief is quoted in bold and numbered, followed by its status, the specifics (which reports, which model, which forecast, how), the evidence, and what is still to do. Decision numbers (D1, D2 ...) refer to `docs/week4-decision-log.md`.
+Each line of the brief is quoted in bold and numbered, followed by its status, the specifics (which reports, which model, which forecast, how), the evidence, and what is still to do. Decision numbers (D1, D2 ...) refer to `docs/decision-log.md`.
 
 Status key: **Done** · **Partly** · **Not started**
 
@@ -108,7 +108,7 @@ These are referred to throughout.
 - **Status:** Done
 - **Specifics:** We hold 234 of the Board's monthly reports: 117 monthly releases and 117 Monthly Revenue Reports, covering January 2015 to September 2026, without 2020 and 2021.
 - **How:** Two scripts read the Board's web pages, list the reports found, and download them with your approval. Each file's size and fingerprint are recorded.
-- **Evidence:** `scripts/fetch_arr.py`, `scripts/fetch_board_reports.py`, `docs/week4-report-index.md`
+- **Evidence:** `scripts/fetch_arr.py`, `scripts/fetch_board_reports.py`, `docs/report-index.md`
 
 **0.2 "Management … want to understand what revenue can be expected in the coming month, which forecasting model should be trusted, whether the model is still performing well, and when it should be retrained."**
 - **Status:** Done
@@ -125,7 +125,7 @@ These are referred to throughout.
 **0.4 "The project should cover model comparison, experiment tracking, model registration, monitoring, drift detection, and retraining decisions."**
 - **Status:** Done
 - **Specifics:**
-  - Model comparison: done (`docs/week4-model-comparison.md`).
+  - Model comparison: done (`docs/model-comparison.md`).
   - Experiment tracking: done, 20 MLflow runs (Step 7, D46).
   - Model registration: done, a registered model per market with production and challenger versions (Step 9).
   - Monitoring: done, monthly (Step 11, D45).
@@ -142,7 +142,7 @@ These are referred to throughout.
   - The monthly release gives the market totals that we forecast.
   - The Monthly Revenue Report gives the game-by-game detail, venue counts, table and machine counts, and hold.
   - Both are the Board's own publications.
-- **Evidence:** `docs/week4-report-catalogue.md` (six layouts across the years, one example of each)
+- **Evidence:** `docs/report-catalogue.md` (six layouts across the years, one example of each)
 - **Decisions:** D1, D16
 
 **0.6 "Monthly Revenue Release: https://www.gaming.nv.gov/about-us/abbreviated-revenue-release-arr/"**
@@ -191,7 +191,7 @@ These are referred to throughout.
   | ARIMA | 7.8% | 58.1 | 10.9% | 7.0 |
   | Last published | 10.4% | 76.7 | 11.5% | 7.2 |
 - **Why the simple rule wins:** the seasonal pattern is the main signal, and repeating last year's month captures it. The more complex models had only about 8 years of usable history to learn from.
-- **Evidence:** `data/model/model_comparison.md`, `docs/week4-model-comparison.md`
+- **Evidence:** `data/model/model_comparison.md`, `docs/model-comparison.md`
 - **Decisions:** D26, D27, D28
 
 **0.10 "Is the current production model still reliable?"**
@@ -208,7 +208,7 @@ These are referred to throughout.
   - The Strip's December peak has strengthened (1.08 to 1.18 of an average month).
   - Slot machines are down 20–25%, each earning about twice as much.
   - Strip misses track baccarat luck (correlation 0.75).
-- **Evidence:** `docs/week4-exploratory-analysis.md`
+- **Evidence:** `docs/exploratory-analysis.md`
 
 **0.12 "Is the latest prediction error acceptable?"**
 - **Status:** Done (D31, D37), checked every month
@@ -247,7 +247,7 @@ These are referred to throughout.
   - Each file is checked to be a real PDF. Its size and fingerprint (SHA-256) go in a manifest.
   - You approved each batch: 2022 to 2026 (D8, D16) and 2015 to 2019 (D22).
 - **Not held:** 2020 and 2021, which were left out because of the COVID closures (D23).
-- **Evidence:** `docs/week4-report-index.md`, `docs/week4-report-index.csv`
+- **Evidence:** `docs/report-index.md`, `docs/report-index.csv`
 
 **1.2 "Extract the available information from the reports and convert it into a structured dataset that can be used for forecasting."**
 - **Status:** Done
@@ -265,12 +265,12 @@ These are referred to throughout.
   | `data/features/features_strip_reno.csv` | 86 | One market in one test month, with its 14 inputs | Built from the tables above |
 - **Decisions:** D13, D17, D24, D25, D30
 
-**1.3 "The student should first understand what information is actually available in the source reports before creating the final dataset."**
+**1.3 "The team should first understand what information is actually available in the source reports before creating the final dataset."**
 - **Status:** Done
 - **How:** We read the September 2026 release line by line together before building anything. Later we grouped all 234 reports by layout to find every format.
 - **Found:**
-  - Six distinct layouts: two for the monthly release, four for the Monthly Revenue Report (`docs/week4-report-catalogue.md`).
-  - The full field list, saying which fields we use (`docs/week4-report-fields.md`).
+  - Six distinct layouts: two for the monthly release, four for the Monthly Revenue Report (`docs/report-catalogue.md`).
+  - The full field list, saying which fields we use (`docs/report-fields.md`).
   - Page 2 of the monthly release (the tax collected) covers the whole state only, so it isn't used.
   - The Monthly Revenue Report also gives venue counts, table and machine counts, and hold. These were missed at first and found in the review (D30).
 
@@ -316,11 +316,11 @@ These are referred to throughout.
 **1.8 "Document the data preparation process so it is clear:"**
 - **Status:** Partly
 - **Specifics:** each point below is covered, but in several files. There's no single data-preparation document.
-- **Still to do:** write `docs/week4-data-preparation.md`, with these five headings
+- **Still to do:** write `docs/data-preparation.md`, with these five headings
 
 **1.8a "What information came directly from the source reports"**
 - **Status:** Partly
-- **Where it is now:** `docs/week4-report-fields.md` (every field, and whether it's used)
+- **Where it is now:** `docs/report-fields.md` (every field, and whether it's used)
 - **In short:**
   - From the monthly release: the win for the month and the same month last year, for 20 areas.
   - From the Monthly Revenue Report: the win by game and slot type, venue counts, table and machine counts, and hold.
@@ -341,7 +341,7 @@ These are referred to throughout.
 
 **1.8d "What data quality issues were found"**
 - **Status:** Partly
-- **Where it is now:** `data/extracted/cross_check.md`, `docs/week4-revision-review.md`, `docs/week4-report-catalogue.md`, the decision log
+- **Where it is now:** `data/extracted/cross_check.md`, `docs/revision-review.md`, `docs/report-catalogue.md`, the decision log
 - **Found:**
   1. Two links on the Board's page are both labelled "Jan 2025", and one is really November 2024 (D7).
   2. The January 2025 table is a picture, not text.
@@ -533,11 +533,11 @@ These are referred to throughout.
   *Random Forest and XGBoost: corrected run, 12 Nov 2026 (see 5.3).*
 - **Evidence:** `data/model/model_comparison.md`, `data/model/tree_models_backtest.csv`
 
-**6.7 "The student should explain which model should be selected and why."**
+**6.7 "The team should explain which model should be selected and why."**
 - **Status:** Done
 - **Specifics:** "same month last year" was selected for both markets at the start (D28). It has the lowest average miss on the Strip in % and in $, ties on Reno, has nothing to train or maintain, and anyone can check it.
-- **Then Reno moved to V2.** Reno grew through 2026 and "same month last year" kept forecasting too low ($54.5m in total over the last 12 months). Seasonal ARIMA + game mix cut that to $38.7m, passed the promotion rule at every check from June to September 2026, and the Product Owner approved it (D32 to D36). The Strip stays on "same month last year". The full story: `docs/week4-product-story.md`.
-- **Evidence:** `docs/week4-model-comparison.md`
+- **Then Reno moved to V2.** Reno grew through 2026 and "same month last year" kept forecasting too low ($54.5m in total over the last 12 months). Seasonal ARIMA + game mix cut that to $38.7m, passed the promotion rule at every check from June to September 2026, and the Product Owner approved it (D32 to D36). The Strip stays on "same month last year". The full story: `docs/product-story.md`.
+- **Evidence:** `docs/model-comparison.md`
 
 **6.8 "The decision should not be based only on one metric."**
 - **Status:** Done
@@ -558,7 +558,7 @@ These are referred to throughout.
   | Prediction speed | Instant | Under 1 second | Under 0.2 seconds |
   | Explaining it | "Same as this month last year" | Needs statistics to explain | Hard to explain why it gave a number |
   | Business usefulness | Accurate, and easy to trust and check | Slightly fewer big misses on the Strip | No better than the baseline, even with the corrected training |
-- **Also in** `docs/week4-model-comparison.md`, section 4c.
+- **Also in** `docs/model-comparison.md`, section 4c.
 
 ---
 
@@ -625,9 +625,9 @@ These are referred to throughout.
 - **Status:** Done
 - **Specifics:** "same month last year", for the Strip and Reno (D28, approved by you). Reno later moved to Seasonal ARIMA + game mix (V2) through the promotion rule, from the November 2026 forecast (D36)
 
-**8.2 "The student should document why that model was selected."**
+**8.2 "The team should document why that model was selected."**
 - **Status:** Done
-- **Evidence:** `docs/week4-model-comparison.md`, and Steps 6.7 and 6.9 above
+- **Evidence:** `docs/model-comparison.md`, and Steps 6.7 and 6.9 above
 
 **8.3 "For example, one model may have slightly better RMSE but may be much more difficult to maintain."**
 - **Status:** Done. This is exactly our case.
@@ -639,7 +639,7 @@ These are referred to throughout.
 
 **8.5 "The final decision should consider both technical and business factors."**
 - **Status:** Done
-- **Specifics:** the complexity, maintenance, speed and usefulness table (Step 6.9, and model comparison section 4c), and the business value of each choice in money (`docs/week4-product-story.md`, section 3).
+- **Specifics:** the complexity, maintenance, speed and usefulness table (Step 6.9, and model comparison section 4c), and the business value of each choice in money (`docs/product-story.md`, section 3).
 
 ---
 
@@ -679,9 +679,9 @@ These match the monitoring forecasts exactly, which was the check that the regis
   - full test 7.21% against 7.24%;
   - lower RMSE and bias.
 
-  It also records the Product Owner's approval (D36) and the evidence pack (`docs/week4-reno-switch-evidence-pack.md`).
+  It also records the Product Owner's approval (D36) and the evidence pack (`docs/reno-switch-evidence-pack.md`).
 
-**9.6 "The student should maintain a clear model history."**
+**9.6 "The team should maintain a clear model history."**
 - **Status:** Done
 - **Specifics:** versions and labels in the registry, each tagged with its decision (D28, D32, D33, D36, D45), plus the written history in the decision log
 
@@ -731,7 +731,7 @@ These match the monitoring forecasts exactly, which was the check that the regis
 - **Specifics:** monitoring runs the agreed check (D32) every month. Reno's Challenger passed 4 checks in a row. The switch was approved (D36), and Reno V2 is in production from the November 2026 forecast (D45).
 - **Two Challengers (D51):** each is checked separately. If both qualify in the same month, the lower 12-month MAPE is recommended. Strip replay: bottom-up qualifies Apr–Jun 2025 and Jun 2026; neither passes now (bias guard), so the Strip stays on V1.
 
-**10.6 "The student should define the rules for model promotion."**
+**10.6 "The team should define the rules for model promotion."**
 - **Status:** Done (D32)
 - **The rule, applied to each market separately:** a Challenger is recommended to replace the Champion when all four of these hold at 3 monthly checks in a row:
   1. Its MAPE over the last 12 months is at least 0.5 points lower.
@@ -755,7 +755,7 @@ These match the monitoring forecasts exactly, which was the check that the regis
   | MAPE, Mar 2024–Sep 2026: following the rule | 5.69% | 6.67% |
   | Always the simple model | 5.69% | 6.74% |
   | Always the Challenger | 5.91% | 6.75% |
-- **Reno switch:** approved by the Product Owner, effective once monthly monitoring runs (D36). Evidence: `docs/week4-reno-switch-evidence-pack.md`.
+- **Reno switch:** approved by the Product Owner, effective once monthly monitoring runs (D36). Evidence: `docs/reno-switch-evidence-pack.md`.
 
 ---
 
@@ -847,7 +847,7 @@ These match the monitoring forecasts exactly, which was the check that the regis
 
 **12.6 "Check whether the data structure has changed."**
 - **Status:** Done
-- **Specifics:** a changed layout breaks the 20-area and add-up checks, so it's caught. All known layouts are catalogued (`docs/week4-report-catalogue.md`).
+- **Specifics:** a changed layout breaks the 20-area and add-up checks, so it's caught. All known layouts are catalogued (`docs/report-catalogue.md`).
 
 **12.7 "The model should not automatically generate a forecast when the input data is incomplete or incorrect."**
 - **Status:** Done (D38)
@@ -873,14 +873,14 @@ These match the monitoring forecasts exactly, which was the check that the regis
   - Fast alert: 2 of the last 3 months in the worst 10% of misses.
   - Slow alert: 12-month MAPE more than 1.5 points above normal.
 
-**13.3 "The student should understand the difference between data drift and performance drift."**
+**13.3 "The team should understand the difference between data drift and performance drift."**
 - **Status:** Done. Both kinds are monitored separately, as above.
 
 **13.4 "A single unusual month should not automatically trigger retraining."**
 - **Status:** Done
 - **Specifics:** the fast alert needs 2 bad months in 3, and an alert leads to an investigation, not retraining. Example: Reno's 35.5% miss in January 2024 raised no alert on its own.
 
-**13.5 "The student should define when drift becomes important enough to require investigation."**
+**13.5 "The team should define when drift becomes important enough to require investigation."**
 - **Status:** Done (D37)
 - **The rule, per market:** the status becomes **Investigate** when any alert fires:
 
@@ -907,7 +907,7 @@ These match the monitoring forecasts exactly, which was the check that the regis
   - **Routine retraining:** models that learn settings (the Challengers, and Reno V2 once live) re-learn them every month on all data published so far.
   - **Full model review:** re-run the whole comparison with the newest data, try new inputs and markets, and recalculate the alert thresholds. Any change goes through the promotion rule (D32) and the Product Owner (D34).
 
-**14.2 "The student should decide when retraining is required."**
+**14.2 "The team should decide when retraining is required."**
 - **Status:** Decided (D39)
 - **Routine:** monthly.
 - **Full review:** once a year, plus when:
@@ -968,11 +968,11 @@ These match the monitoring forecasts exactly, which was the check that the regis
 
 **16.1 "Document the important product decisions."**
 - **Status:** Done, for the decisions made so far
-- **Evidence:** `docs/week4-decision-log.md`, D1 to D30: what was decided, why, and who decided
+- **Evidence:** `docs/decision-log.md`, D1 to D30: what was decided, why, and who decided
 
 **16.2 "Explain which model should go into production."**
 - **Status:** Done
-- **Specifics:** the LV Strip: "same month last year" (D28). It's the most accurate on average error over 43 months, has nothing to maintain, and can be checked by anyone. Reno: Seasonal ARIMA + game mix (V2), from the November 2026 forecast, because Reno grew through 2026 and the simple model kept forecasting too low (D36; `docs/week4-product-story.md`).
+- **Specifics:** the LV Strip: "same month last year" (D28). It's the most accurate on average error over 43 months, has nothing to maintain, and can be checked by anyone. Reno: Seasonal ARIMA + game mix (V2), from the November 2026 forecast, because Reno grew through 2026 and the simple model kept forecasting too low (D36; `docs/product-story.md`).
 
 **16.3 "Explain which evaluation metric matters most."**
 - **Status:** Done (D31)
@@ -1021,7 +1021,7 @@ These match the monitoring forecasts exactly, which was the check that the regis
 ## Step 17: Risks
 
 **17.1 "Document the main risks."**
-- **Status:** Done, approved (D52, `docs/week4-risk-register.md`)
+- **Status:** Done, approved (D52, `docs/risk-register.md`)
 - **Specifics:** 12 risks, each with what we saw in this project, the protection, likelihood, impact, what's left, an owner and the next step. R1 to R7 are the brief's seven. R8 to R12 are extra risks we met.
 
 | # | Risk (the brief's words) | Seen in our project? | What protects against it | Left over |
@@ -1041,7 +1041,7 @@ These match the monitoring forecasts exactly, which was the check that the regis
 | # | The final project should contain | Status | Where / what's missing |
 |---|---|---|---|
 | 18.1 | A clean historical casino revenue dataset | Done | `data/clean/monthly_win.csv` (2,340 rows), plus game types and capacity. Gap: source and derived columns aren't split (1.4) |
-| 18.2 | Exploratory analysis | Done | `docs/week4-exploratory-analysis.md`: 2015 onward, four markets, capacity and hold, four charts (D48) |
+| 18.2 | Exploratory analysis | Done | `docs/exploratory-analysis.md`: 2015 onward, four markets, capacity and hold, four charts (D48) |
 | 18.3 | A baseline forecasting model | Done | Two baselines (Step 3). Gap: moving-average baseline |
 | 18.4 | At least two additional forecasting models | Done | Seven (Step 4) |
 | 18.5 | Time based backtesting | Done | 43 months, 774 forecasts (Step 5) |
@@ -1054,4 +1054,4 @@ These match the monitoring forecasts exactly, which was the check that the regis
 | 18.12 | A retraining strategy | Done | Step 14. Policy decided and tested (D39) |
 | 18.13 | A model monitoring dashboard | Done | Step 15 |
 | 18.14 | A GitHub repository | Done | https://github.com/tezla-timemachine/casino-revenue-forecasting (public, D49) |
-| 18.15 | A short document explaining why the final production model was selected | Done | `docs/week4-model-comparison.md`, corrected today. Still to add: the factor table from 6.9 |
+| 18.15 | A short document explaining why the final production model was selected | Done | `docs/model-comparison.md`, corrected today. Still to add: the factor table from 6.9 |

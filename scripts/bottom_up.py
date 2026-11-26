@@ -100,7 +100,7 @@ def log_mlflow(rows: list[dict]) -> None:
     import matplotlib.pyplot as plt
     import mlflow
     mlflow.set_tracking_uri(f"sqlite:///{ROOT / 'mlflow' / 'mlflow.db'}")
-    mlflow.set_experiment("Week 4 revenue forecasting: backtest, two months ahead")
+    mlflow.set_experiment("Revenue forecasting: backtest, two months ahead")
     for market, col, name, desc in [("LV Strip", "A_baccarat_luck_out_m", NAME_A, "Slots and other tables as last year; baccarat = last year's amount bet x 24-month average baccarat hold"),
                                      ("Reno", "B_tables_luck_out_m", "bottom-up tables luck out", "Slots as last year; tables = last year's amount bet x 24-month average table hold")]:
         r = [x for x in rows if x["market"] == market and x.get(col) not in (None, "")]

@@ -1,7 +1,7 @@
 """Group every downloaded Board report by its layout, so each distinct format appears once.
 
 For each PDF, the script records features of its text (headings, separators, page count) and groups
-reports that share them. Output: docs/week4-report-catalogue.csv (one row per report, with its format group).
+reports that share them. Output: docs/report-catalogue.csv (one row per report, with its format group).
 
     .venv/bin/python scripts/catalogue_reports.py
 """
@@ -62,7 +62,7 @@ def main() -> None:
                                                     if k not in ("kind", "month", "file", "format_group")))]
     rows.sort(key=lambda r: (r["kind"], r["month"]))
     fields = ["kind", "month", "file", "format_group"] + sorted({k for r in rows for k in r} - {"kind", "month", "file", "format_group"})
-    with (DOCS / "week4-report-catalogue.csv").open("w", newline="") as fh:
+    with (DOCS / "report-catalogue.csv").open("w", newline="") as fh:
         writer = csv.DictWriter(fh, fieldnames=fields)
         writer.writeheader()
         writer.writerows(rows)

@@ -45,7 +45,7 @@ warnings.filterwarnings("ignore")
 ROOT = Path(__file__).resolve().parents[1]
 CLEAN, FEATURES, MODEL = ROOT / "data" / "clean", ROOT / "data" / "features", ROOT / "data" / "model"
 STORE = ROOT / "mlflow"
-EXPERIMENT = "Week 4 revenue forecasting: backtest, two months ahead"
+EXPERIMENT = "Revenue forecasting: backtest, two months ahead"
 EXCLUDED = {f"{y}-{m:02d}" for y in (2020, 2021) for m in range(1, 13)}
 ORDERS = [(0, 1, 0), (0, 1, 1), (1, 1, 0), (1, 1, 1)]
 HORIZON = 2
@@ -281,7 +281,7 @@ def main() -> None:
     v = register("Reno", "SARIMA + game mix",
                  "V2: Seasonal ARIMA + game mix. Replaces V1 because it met the promotion rule (D32) at 3 monthly checks in a row from August 2026: "
                  "last-12-month MAPE 5.6% vs 6.8%, full test 7.21% vs 7.24%, lower RMSE and bias. Approved by the Product Owner (D36) once monitoring ran (D45). "
-                 "Evidence: docs/week4-reno-switch-evidence-pack.md",
+                 "Evidence: docs/reno-switch-evidence-pack.md",
                  "production", {"decision": "D32, D36, D45", "from_forecast_month": "2026-11", "approved_by": "Product Owner"})
     print(f"registered Reno version {v} as production")
 

@@ -1,7 +1,7 @@
 """Index of every downloaded Board report: source, month, file, pages, size and checksum.
 
-Reads the manifests written by the fetch scripts and writes docs/week4-report-index.csv
-and docs/week4-report-index.md (a count per year and type, for a quick check).
+Reads the manifests written by the fetch scripts and writes docs/report-index.csv
+and docs/report-index.md (a count per year and type, for a quick check).
 
     .venv/bin/python scripts/index_reports.py
 """
@@ -42,13 +42,13 @@ def main() -> None:
                              "bytes": pdf.stat().st_size if pdf.exists() else "", "source_url": r["url"],
                              "sha256": r.get("sha256", "")})
     rows.sort(key=lambda r: (r["report"], r["month"]))
-    with (DOCS / "week4-report-index.csv").open("w", newline="") as fh:
+    with (DOCS / "report-index.csv").open("w", newline="") as fh:
         writer = csv.DictWriter(fh, fieldnames=list(rows[0]))
         writer.writeheader()
         writer.writerows(rows)
 
     lines = ["# Index of downloaded Board reports", "",
-             "Every report the project holds. Full file list: `docs/week4-report-index.csv`.", ""]
+             "Every report the project holds. Full file list: `docs/report-index.csv`.", ""]
     for kind, _, _, note in SOURCES:
         mine = [r for r in rows if r["report"] == kind]
         months = sorted({r["month"] for r in mine})
@@ -62,7 +62,7 @@ def main() -> None:
             lines.append(f"| {year} | {n} | {'all 12' if n == 12 else n} |")
         lines.append("")
     lines += ["Not held: 2020 and 2021 (left out of training, D23).", ""]
-    (DOCS / "week4-report-index.md").write_text("\n".join(lines))
+    (DOCS / "report-index.md").write_text("\n".join(lines))
     print(f"{len(rows)} reports indexed")
 
 

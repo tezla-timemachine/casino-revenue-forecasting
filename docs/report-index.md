@@ -1,6 +1,6 @@
 # Index of downloaded Board reports
 
-Every report the project holds. Full file list: `docs/week4-report-index.csv`.
+Every report the project holds. Full file list: `docs/report-index.csv`.
 
 ## ARR (market totals)
 
